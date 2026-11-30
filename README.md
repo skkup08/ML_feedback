@@ -4,6 +4,7 @@
 
 | 하려는 일 | 먼저 열 파일 |
 | --- | --- |
+| 운동별로 무엇을 GOOD/BAD로 보는지 확인 | [26종 운동별 판정 기준](docs/GOOD_BAD_CRITERIA.md) |
 | 최신 결과와 남은 검증 확인 | [11월 30일 결과](docs/RESULTS.md) · [26개 기구별 후보·진단 수치](results/exercise26_status_20261130.json) |
 | 첨부 앱 기반 랫풀다운 자세 피드백 실행 | [공개 앱 코드와 사용 방법](app/README.md) |
 | 초기 Colab 학습 자료 확인 | [기구별 자료와 실행 이력](TRAINING_DATA.md) |
