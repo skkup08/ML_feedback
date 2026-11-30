@@ -1,0 +1,1669 @@
+{
+  "source_records_date_kst": "2026-11-25",
+  "exercise_count": 22,
+  "independently_validated_for_real_use": 0,
+  "diagnostic_matrix": {
+    "rows": [
+      "GOOD",
+      "BAD"
+    ],
+    "columns": [
+      "GOOD",
+      "BAD",
+      "UNCERTAIN"
+    ]
+  },
+  "models": [
+    {
+      "id": "treadmill_walk",
+      "name_ko": "트레드밀 걷기",
+      "model_path": "models/treadmill_walk.tflite",
+      "candidate_category": "round2_one_recording_demonstration",
+      "training_sample_counts": {
+        "GOOD": 25,
+        "BAD": 25
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 984,
+      "sha256": "8510d7e15dff386eee618cdcfdc6e8cabb24e176e1630179fcd3dc4b900eff7b",
+      "source_archive": "Exercise26_Form_Validation_Round2_20261125.zip",
+      "archive_path": "round2/results/treadmill_walk/experimental_candidate.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          5
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "round2.side_geometry",
+        "input_features_in_order": [
+          "facing-signed torso horizontal offset / torso length",
+          "cosine between upper arm and forearm",
+          "facing-signed wrist-nose horizontal offset / torso",
+          "signed wrist minus shoulder vertical offset / torso",
+          "facing-signed elbow-shoulder horizontal offset / torso"
+        ],
+        "output": "BAD score",
+        "decision_rule": "BAD score; BAD iff score > .5",
+        "feature_gate": "One person, use only reviewed side or oblique views; use side with highest minimum landmark visibility. Reject missing or out-of-frame required joints and invalid geometry."
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "id": "recumbent_cycling",
+      "name_ko": "리컴번트 바이크",
+      "model_path": "models/recumbent_cycling.tflite",
+      "candidate_category": "round2_one_recording_demonstration",
+      "training_sample_counts": {
+        "GOOD": 26,
+        "BAD": 24
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 984,
+      "sha256": "5e25349d2ab631d2262331062d197cafd410932e1fc09ba31da3b18d929ff2fe",
+      "source_archive": "Exercise26_Form_Validation_Round2_20261125.zip",
+      "archive_path": "round2/results/recumbent_cycling/experimental_candidate.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          5
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "round2.side_geometry",
+        "input_features_in_order": [
+          "facing-signed torso horizontal offset / torso length",
+          "cosine between upper arm and forearm",
+          "facing-signed wrist-nose horizontal offset / torso",
+          "signed wrist minus shoulder vertical offset / torso",
+          "facing-signed elbow-shoulder horizontal offset / torso"
+        ],
+        "output": "BAD score",
+        "decision_rule": "BAD score; BAD iff score > .5",
+        "feature_gate": "One person, use only reviewed side or oblique views; use side with highest minimum landmark visibility. Reject missing or out-of-frame required joints and invalid geometry."
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "id": "elliptical_training",
+      "name_ko": "일립티컬",
+      "model_path": "models/elliptical_training.tflite",
+      "candidate_category": "round2_one_recording_demonstration",
+      "training_sample_counts": {
+        "GOOD": 27,
+        "BAD": 21
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 984,
+      "sha256": "c419ae893bc6464a130cd2463dc27c2a78ad1ee425895cb421213f7fd44448c3",
+      "source_archive": "Exercise26_Form_Validation_Round2_20261125.zip",
+      "archive_path": "round2/results/elliptical_training/experimental_candidate.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          5
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "round2.side_geometry",
+        "input_features_in_order": [
+          "facing-signed torso horizontal offset / torso length",
+          "cosine between upper arm and forearm",
+          "facing-signed wrist-nose horizontal offset / torso",
+          "signed wrist minus shoulder vertical offset / torso",
+          "facing-signed elbow-shoulder horizontal offset / torso"
+        ],
+        "output": "BAD score",
+        "decision_rule": "BAD score; BAD iff score > .5",
+        "feature_gate": "One person, use only reviewed side or oblique views; use side with highest minimum landmark visibility. Reject missing or out-of-frame required joints and invalid geometry."
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "id": "seated_chest_press",
+      "name_ko": "시티드 체스트 프레스",
+      "model_path": "models/seated_chest_press.tflite",
+      "candidate_category": "new_motion_demonstration",
+      "training_sample_counts": {
+        "BAD": 9,
+        "GOOD": 11
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 62244,
+      "sha256": "3079dbdd8263013ce9c3917ab47abb3ff18308d18f1df742cad8dccb62d4a88f",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/motion/seated_chest_press/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [
+          "feature_mask",
+          "saved_imputation_if_present",
+          "saved_scaler"
+        ],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "Uncalibrated BAD-class vote of a single-source demonstration model, not posture confidence",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "GOOD만 평가",
+      "video_diagnostics": [
+        {
+          "model": "motion",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 0,
+          "correct_segments": 1,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": null,
+          "segment_accuracy": null
+        }
+      ]
+    },
+    {
+      "id": "pec_deck_fly",
+      "name_ko": "펙덱 플라이",
+      "model_path": "models/pec_deck_fly.tflite",
+      "candidate_category": "new_motion_demonstration",
+      "training_sample_counts": {
+        "BAD": 11,
+        "GOOD": 13
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 63044,
+      "sha256": "782a64b1ba913478a0783d35493de7cf6484ae6e7d4c55e92a101f08b6af238e",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/motion/pec_deck_fly/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [
+          "feature_mask",
+          "saved_imputation_if_present",
+          "saved_scaler"
+        ],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "Uncalibrated BAD-class vote of a single-source demonstration model, not posture confidence",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "baseline_motion",
+          "round": 2,
+          "recordings": 2,
+          "labeled_good_segments": 2,
+          "labeled_bad_segments": 1,
+          "correct_segments": 0,
+          "uncertain_segments": 2,
+          "matrix": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "id": "machine_shoulder_press",
+      "name_ko": "머신 숄더 프레스",
+      "model_path": "models/machine_shoulder_press.tflite",
+      "candidate_category": "two_image_demonstration",
+      "training_sample_counts": {
+        "GOOD": 1,
+        "BAD": 1
+      },
+      "training_sample_unit": "author_images",
+      "bytes": 11648,
+      "sha256": "e3d518a23b56837970b7f0721e8db321c88153326e240e990f098cd06245962d",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/machine_shoulder_press/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 0,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "id": "seated_cable_row",
+      "name_ko": "시티드 케이블 로우",
+      "model_path": "models/seated_cable_row.tflite",
+      "candidate_category": "legacy_multisample_candidate",
+      "training_sample_counts": {
+        "GOOD": 63,
+        "BAD": 63
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 69672,
+      "sha256": "ecdd3d521a9a982b224ba299a8310a80ab5bd462135a8f36c24ab8fdd838831e",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/seated_cable_row/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "GOOD만 평가",
+      "video_diagnostics": [
+        {
+          "model": "baseline",
+          "round": 1,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 0,
+          "correct_segments": 0,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": null,
+          "segment_accuracy": null
+        }
+      ]
+    },
+    {
+      "id": "machine_biceps_curl",
+      "name_ko": "머신 바이셉 컬",
+      "model_path": "models/machine_biceps_curl.tflite",
+      "candidate_category": "new_motion_demonstration",
+      "training_sample_counts": {
+        "BAD": 7,
+        "GOOD": 18
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 56404,
+      "sha256": "175355dcc860e908fdd58a0e39d5ca8ed762321cfe5e5685b23ebb1b7a1ec7b4",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/motion/machine_biceps_curl/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [
+          "feature_mask",
+          "saved_imputation_if_present",
+          "saved_scaler"
+        ],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "Uncalibrated BAD-class vote of a single-source demonstration model, not posture confidence",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "GOOD만 평가",
+      "video_diagnostics": [
+        {
+          "model": "motion",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 0,
+          "correct_segments": 0,
+          "uncertain_segments": 1,
+          "matrix": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": null,
+          "segment_accuracy": null
+        }
+      ]
+    },
+    {
+      "id": "abdominal_crunch",
+      "name_ko": "복근 머신 크런치",
+      "model_path": "models/abdominal_crunch.tflite",
+      "candidate_category": "two_image_demonstration",
+      "training_sample_counts": {
+        "GOOD": 1,
+        "BAD": 1
+      },
+      "training_sample_unit": "author_images",
+      "bytes": 11648,
+      "sha256": "febe28ea30e719228d80c0937243ce2a17759833abf207be12fa66ad92bdd2a8",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/abdominal_crunch/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 1,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "chin_up",
+      "name_ko": "친업",
+      "model_path": "models/chin_up.tflite",
+      "candidate_category": "two_image_demonstration",
+      "training_sample_counts": {
+        "GOOD": 1,
+        "BAD": 1
+      },
+      "training_sample_unit": "author_images",
+      "bytes": 11688,
+      "sha256": "d7edd065efb1cc4412938f92d11132827d616775853236951ef85ecc68cb86e9",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/chin_up/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          34
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "expanded26_pose17_xy34_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "id": "rotary_torso",
+      "name_ko": "로터리 토르소",
+      "model_path": "models/rotary_torso.tflite",
+      "candidate_category": "two_image_demonstration",
+      "training_sample_counts": {
+        "GOOD": 1,
+        "BAD": 1
+      },
+      "training_sample_unit": "author_images",
+      "bytes": 11648,
+      "sha256": "35a755fb851b525c8ef739971efef5046ad18ebc5bf325a11b4752e08ed55cb0",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/rotary_torso/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "id": "leg_extension",
+      "name_ko": "레그 익스텐션",
+      "model_path": "models/leg_extension.tflite",
+      "candidate_category": "new_motion_demonstration",
+      "training_sample_counts": {
+        "BAD": 6,
+        "GOOD": 5
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 42280,
+      "sha256": "2193ca967dd8104caf2255e61d2b9706b9561c4ad66b1b569d088ec555f3a1e1",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/motion/leg_extension/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [
+          "feature_mask",
+          "saved_imputation_if_present",
+          "saved_scaler"
+        ],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "Uncalibrated BAD-class vote of a single-source demonstration model, not posture confidence",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "GOOD만 평가",
+      "video_diagnostics": [
+        {
+          "model": "motion",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 0,
+          "correct_segments": 0,
+          "uncertain_segments": 1,
+          "matrix": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": null,
+          "segment_accuracy": null
+        }
+      ]
+    },
+    {
+      "id": "leg_curl",
+      "name_ko": "레그 컬",
+      "model_path": "models/leg_curl.tflite",
+      "candidate_category": "two_image_demonstration",
+      "training_sample_counts": {
+        "GOOD": 1,
+        "BAD": 1
+      },
+      "training_sample_unit": "author_images",
+      "bytes": 11648,
+      "sha256": "478fbff11821b6b4fe2b5e7addb99fd9fe117603c65c3cfbccf8f1003affa70d",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/leg_curl/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 0,
+          "uncertain_segments": 2,
+          "matrix": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "id": "seated_leg_press",
+      "name_ko": "시티드 레그 프레스",
+      "model_path": "models/seated_leg_press.tflite",
+      "candidate_category": "two_image_demonstration",
+      "training_sample_counts": {
+        "GOOD": 1,
+        "BAD": 1
+      },
+      "training_sample_unit": "author_images",
+      "bytes": 11648,
+      "sha256": "604868d268dee3bd73f9fb68889ade7269a6cabbd0b5079326cd6cbc8b8fd6b3",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/seated_leg_press/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "id": "cable_crossover",
+      "name_ko": "케이블 크로스오버",
+      "model_path": "models/cable_crossover.tflite",
+      "candidate_category": "two_image_demonstration",
+      "training_sample_counts": {
+        "GOOD": 1,
+        "BAD": 1
+      },
+      "training_sample_unit": "author_images",
+      "bytes": 11648,
+      "sha256": "99098499b2ca6a6839cef63718e624ce862271cedcc61387dd21bb6a41cf4d29",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/cable_crossover/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 1,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "mega_max_lat_pulldown",
+      "name_ko": "메가맥스 랫풀다운",
+      "model_path": "models/mega_max_lat_pulldown.tflite",
+      "candidate_category": "legacy_multisample_candidate",
+      "training_sample_counts": {
+        "GOOD": 63,
+        "BAD": 179
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 94676,
+      "sha256": "abe3304da449d7f79f60be3ce3d2075b58b14964fc30f15e9fd304b79053e4af",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/mega_max_lat_pulldown/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "일반 기구로 양쪽 평가",
+      "video_diagnostics": [
+        {
+          "model": "baseline_legacy",
+          "round": 2,
+          "recordings": 1,
+          "labeled_good_segments": 2,
+          "labeled_bad_segments": 2,
+          "correct_segments": 2,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ],
+          "bad_recall": 1.0,
+          "segment_accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "dip_station_dip",
+      "name_ko": "딥스 스테이션",
+      "model_path": "models/dip_station_dip.tflite",
+      "candidate_category": "legacy_multisample_candidate",
+      "training_sample_counts": {
+        "GOOD": 113,
+        "BAD": 60
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 97956,
+      "sha256": "173a01c23400609b187cfb2465c10152834b7b2d2195fbe853a97ab7e7b48591",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/dip_station_dip/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 1,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "bad_recall": 1.0,
+          "segment_accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "power_leg_press",
+      "name_ko": "파워 레그 프레스",
+      "model_path": "models/power_leg_press.tflite",
+      "candidate_category": "legacy_multisample_candidate",
+      "training_sample_counts": {
+        "GOOD": 58,
+        "BAD": 178
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 153244,
+      "sha256": "d840eedf7d8e98719f0e3e46c34ad881fa48c1ff4ec0feb2993f9f792c66c518",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/power_leg_press/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 0,
+          "uncertain_segments": 1,
+          "matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "id": "power_rack_squat",
+      "name_ko": "파워랙 백스쿼트",
+      "model_path": "models/power_rack_squat.tflite",
+      "candidate_category": "legacy_multisample_candidate",
+      "training_sample_counts": {
+        "GOOD": 215,
+        "BAD": 620
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 668484,
+      "sha256": "482b43c1c419e966db4ad84b3de6d914b3ef5f8ee98fe3fe9cae775fd9fcf9ec",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/power_rack_squat/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "mped_supervised_pose12_xy24_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "id": "sit_up",
+      "name_ko": "싯업",
+      "model_path": "models/sit_up.tflite",
+      "candidate_category": "legacy_multisample_candidate",
+      "training_sample_counts": {
+        "GOOD": 662,
+        "BAD": 2460
+      },
+      "training_sample_unit": "native_10_frame_windows",
+      "bytes": 3109428,
+      "sha256": "72adabf504ce24b60bddd07a75286dd07537545b18ac5c1734d9f9c2168ca438",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/sit_up/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          680
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "hsipu2_opaque17_xy_rmscenter_score_mask_10frames_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "id": "hyperextension",
+      "name_ko": "하이퍼 익스텐션",
+      "model_path": "models/hyperextension.tflite",
+      "candidate_category": "new_motion_demonstration",
+      "training_sample_counts": {
+        "BAD": 3,
+        "GOOD": 5
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 34452,
+      "sha256": "69cb5f7ba60c22f07a6e6954eff5f8b2cda00a2a0d424b538e2783bc7caa01d9",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/motion/hyperextension/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "overnight26_pose12_xy24_aspect_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [
+          "feature_mask",
+          "saved_imputation_if_present",
+          "saved_scaler"
+        ],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "Uncalibrated BAD-class vote of a single-source demonstration model, not posture confidence",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "id": "flat_bench_press",
+      "name_ko": "플랫 바벨 벤치프레스",
+      "model_path": "models/flat_bench_press.tflite",
+      "candidate_category": "legacy_multisample_candidate",
+      "training_sample_counts": {
+        "GOOD": 272,
+        "BAD": 645
+      },
+      "training_sample_unit": "pose_feature_rows",
+      "bytes": 712564,
+      "sha256": "697516af74bdc2233fb9b15d7537b25fae0b7e28fcc50d9283e19f4455cfd164",
+      "source_archive": "Exercise26_Autonomous_Update_20261125.zip",
+      "archive_path": "models/legacy/flat_bench_press/model.tflite",
+      "interface": {
+        "input_shape": [
+          1,
+          24
+        ],
+        "input_dtype": "float32",
+        "feature_schema": "mped_supervised_pose12_xy24_v1",
+        "signature": "serving_default",
+        "input_name": "features",
+        "class_id_map": {
+          "0": "GOOD",
+          "1": "BAD",
+          "2": "UNCERTAIN"
+        },
+        "preprocessing_embedded": [],
+        "outputs": {
+          "class_id": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "map": {
+              "0": "GOOD",
+              "1": "BAD",
+              "2": "UNCERTAIN"
+            },
+            "authoritative": true
+          },
+          "score": {
+            "shape": [
+              1
+            ],
+            "dtype": "float32",
+            "meaning": "RandomForest BAD class vote probability; uncalibrated",
+            "calibrated_probability": false,
+            "recreate_class_from_rounded_score": false,
+            "invalid_numeric_value": "NaN; JSON examples serialize this as null"
+          },
+          "input_valid": {
+            "shape": [
+              1
+            ],
+            "dtype": "int32",
+            "meaning": "numeric_feature_guard_only_not_pose_or_exercise_verification"
+          }
+        }
+      },
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    }
+  ]
+}
