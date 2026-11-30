@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>랫풀다운 자세 피드백</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="posture.css"></head>
+<body><main>
+<header><div><h1>랫풀다운 자세 피드백</h1><p>BAD 구간을 누르면 영상이 해당 시점으로 이동합니다.</p></div></header>
+<div class="layout">
+<section class="panel player" aria-label="영상과 몸통 표시">
+  <div class="stage"><video controls playsinline preload="metadata" aria-label="랫풀다운 영상"></video><canvas aria-hidden="true"></canvas></div>
+  <div class="flags"><button type="button" id="audio" aria-pressed="false">음성 켜기</button><label><input id="overlay" type="checkbox" checked> 몸통선 표시</label></div>
+</section>
+<section class="side" aria-label="자세 분석 결과">
+  <div class="panel">
+    <h2>분석 파일 열기</h2>
+    <form id="load-files" class="file-form">
+      <label>영상 <input id="video-file" type="file" accept="video/*" required></label>
+      <label>같은 영상의 분석 결과 <input id="result-file" type="file" accept="application/json,.json" required></label>
+      <button type="submit">열기</button>
+    </form>
+  </div>
+  <div class="panel"><div class="badge">측면 랫풀다운 · 상체 젖힘 기준</div><div class="metrics"><div><span>구간 판정</span><strong id="grade">—</strong></div><div><span>뒤로 기운 각도</span><strong id="angle">—</strong></div></div>
+    <p id="summary" role="status">영상과 분석 JSON을 선택하세요.</p><p class="scope">GOOD은 이 영상에서 상체 젖힘 기준을 통과했다는 뜻입니다.</p>
+  </div>
+  <div class="panel"><h2>BAD 구간과 이유</h2><div id="events"></div></div>
+</section>
+</div>
+</main><script type="module" src="posture.mjs"></script></body>
+</html>

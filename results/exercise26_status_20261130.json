@@ -1,0 +1,747 @@
+{
+  "as_of_kst": "2026-11-30",
+  "training_and_video_diagnostic_date_kst": "2026-11-25",
+  "exercise_count": 26,
+  "supervised_candidate_count": 22,
+  "independently_validated_for_real_use": 0,
+  "overall_real_use_accuracy": null,
+  "diagnostic_scope_counts_ko": {
+    "미측정": 13,
+    "GOOD만 평가": 4,
+    "양쪽 시범 평가": 7,
+    "기구 방향만 진단": 1,
+    "일반 기구로 양쪽 평가": 1
+  },
+  "missing_supervised_candidates": [
+    "upright_cycling",
+    "high_fly",
+    "smith_squat",
+    "double_twist"
+  ],
+  "prediction_columns": [
+    "GOOD",
+    "BAD",
+    "UNCERTAIN"
+  ],
+  "ground_truth_rows": [
+    "GOOD",
+    "BAD"
+  ],
+  "app_demo": {
+    "package_date_kst": "2026-11-26",
+    "attached_zip_sha256": "f2808fa989278082a55db14919a4fbf7436311ed5f1d153e85d8487c03650a12",
+    "exercise": "side_view_lat_pulldown",
+    "criterion": "rearward_trunk_lean",
+    "demo_threshold_degrees": 40,
+    "minimum_held_seconds": 0.25,
+    "model_training_in_app_package": false,
+    "independent_posture_accuracy_measured": false
+  },
+  "exercises": [
+    {
+      "index": 1,
+      "exercise": "treadmill_walk",
+      "name_ko": "트레드밀 걷기",
+      "supervised_candidate_available": true,
+      "candidate_category": "round2_one_recording_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": [],
+      "round2_training": {
+        "good_frames": 25,
+        "bad_frames": 25,
+        "training_recordings": 1,
+        "held_out_recordings": 0
+      }
+    },
+    {
+      "index": 2,
+      "exercise": "recumbent_cycling",
+      "name_ko": "리컴번트 사이클",
+      "supervised_candidate_available": true,
+      "candidate_category": "round2_one_recording_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": [],
+      "round2_training": {
+        "good_frames": 26,
+        "bad_frames": 24,
+        "training_recordings": 1,
+        "held_out_recordings": 0
+      }
+    },
+    {
+      "index": 3,
+      "exercise": "upright_cycling",
+      "name_ko": "업라이트 사이클",
+      "supervised_candidate_available": false,
+      "candidate_category": "good_bad_model_missing",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "index": 4,
+      "exercise": "elliptical_training",
+      "name_ko": "일립티컬",
+      "supervised_candidate_available": true,
+      "candidate_category": "round2_one_recording_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": [],
+      "round2_training": {
+        "good_frames": 27,
+        "bad_frames": 21,
+        "training_recordings": 1,
+        "held_out_recordings": 0
+      }
+    },
+    {
+      "index": 5,
+      "exercise": "seated_chest_press",
+      "name_ko": "시티드 체스트 프레스",
+      "supervised_candidate_available": true,
+      "candidate_category": "new_motion_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "GOOD만 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 0,
+          "correct_segments": 0,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": null,
+          "segment_accuracy": null
+        },
+        {
+          "model": "motion",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 0,
+          "correct_segments": 1,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": null,
+          "segment_accuracy": null
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "exercise": "pec_deck_fly",
+      "name_ko": "펙덱 플라이",
+      "supervised_candidate_available": true,
+      "candidate_category": "new_motion_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "baseline_legacy",
+          "round": 2,
+          "recordings": 2,
+          "labeled_good_segments": 2,
+          "labeled_bad_segments": 1,
+          "correct_segments": 2,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.6666666666666666
+        },
+        {
+          "model": "baseline_motion",
+          "round": 2,
+          "recordings": 2,
+          "labeled_good_segments": 2,
+          "labeled_bad_segments": 1,
+          "correct_segments": 0,
+          "uncertain_segments": 2,
+          "matrix": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "exercise": "high_fly",
+      "name_ko": "하이 플라이",
+      "supervised_candidate_available": false,
+      "candidate_category": "good_bad_model_missing",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "index": 8,
+      "exercise": "machine_shoulder_press",
+      "name_ko": "머신 숄더 프레스",
+      "supervised_candidate_available": true,
+      "candidate_category": "two_image_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 0,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "exercise": "seated_cable_row",
+      "name_ko": "시티드 케이블 로우",
+      "supervised_candidate_available": true,
+      "candidate_category": "legacy_multisample_candidate",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "GOOD만 평가",
+      "video_diagnostics": [
+        {
+          "model": "baseline",
+          "round": 1,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 0,
+          "correct_segments": 0,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": null,
+          "segment_accuracy": null
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "exercise": "machine_biceps_curl",
+      "name_ko": "머신 바이셉스 컬",
+      "supervised_candidate_available": true,
+      "candidate_category": "new_motion_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "GOOD만 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 0,
+          "correct_segments": 0,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": null,
+          "segment_accuracy": null
+        },
+        {
+          "model": "motion",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 0,
+          "correct_segments": 0,
+          "uncertain_segments": 1,
+          "matrix": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": null,
+          "segment_accuracy": null
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "exercise": "abdominal_crunch",
+      "name_ko": "복근 머신 크런치",
+      "supervised_candidate_available": true,
+      "candidate_category": "two_image_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 1,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "exercise": "chin_up",
+      "name_ko": "친업",
+      "supervised_candidate_available": true,
+      "candidate_category": "two_image_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "index": 13,
+      "exercise": "rotary_torso",
+      "name_ko": "로터리 토르소",
+      "supervised_candidate_available": true,
+      "candidate_category": "two_image_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "index": 14,
+      "exercise": "leg_extension",
+      "name_ko": "레그 익스텐션",
+      "supervised_candidate_available": true,
+      "candidate_category": "new_motion_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "GOOD만 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 0,
+          "correct_segments": 1,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": null,
+          "segment_accuracy": null
+        },
+        {
+          "model": "motion",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 0,
+          "correct_segments": 0,
+          "uncertain_segments": 1,
+          "matrix": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": null,
+          "segment_accuracy": null
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "exercise": "leg_curl",
+      "name_ko": "레그 컬",
+      "supervised_candidate_available": true,
+      "candidate_category": "two_image_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 0,
+          "uncertain_segments": 2,
+          "matrix": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "exercise": "seated_leg_press",
+      "name_ko": "시티드 레그 프레스",
+      "supervised_candidate_available": true,
+      "candidate_category": "two_image_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "index": 17,
+      "exercise": "cable_crossover",
+      "name_ko": "케이블 크로스오버",
+      "supervised_candidate_available": true,
+      "candidate_category": "two_image_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 1,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "exercise": "smith_squat",
+      "name_ko": "스미스 스쿼트",
+      "supervised_candidate_available": false,
+      "candidate_category": "good_bad_model_missing",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "기구 방향만 진단",
+      "video_diagnostics": [
+        {
+          "model": "smith_squat__1f924e2bb26a",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 1,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "exercise": "mega_max_lat_pulldown",
+      "name_ko": "메가맥스 랫풀다운",
+      "supervised_candidate_available": true,
+      "candidate_category": "legacy_multisample_candidate",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "일반 기구로 양쪽 평가",
+      "video_diagnostics": [
+        {
+          "model": "baseline_legacy",
+          "round": 2,
+          "recordings": 1,
+          "labeled_good_segments": 2,
+          "labeled_bad_segments": 2,
+          "correct_segments": 2,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ],
+          "bad_recall": 1.0,
+          "segment_accuracy": 0.5
+        },
+        {
+          "model": "candidate",
+          "round": 2,
+          "recordings": 1,
+          "labeled_good_segments": 2,
+          "labeled_bad_segments": 2,
+          "correct_segments": 2,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "exercise": "dip_station_dip",
+      "name_ko": "딥스 스테이션",
+      "supervised_candidate_available": true,
+      "candidate_category": "legacy_multisample_candidate",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 1,
+          "uncertain_segments": 0,
+          "matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "bad_recall": 1.0,
+          "segment_accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "exercise": "power_leg_press",
+      "name_ko": "파워 레그 프레스",
+      "supervised_candidate_available": true,
+      "candidate_category": "legacy_multisample_candidate",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "양쪽 시범 평가",
+      "video_diagnostics": [
+        {
+          "model": "legacy",
+          "round": 3,
+          "recordings": 1,
+          "labeled_good_segments": 1,
+          "labeled_bad_segments": 1,
+          "correct_segments": 0,
+          "uncertain_segments": 1,
+          "matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "bad_recall": 0.0,
+          "segment_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "exercise": "power_rack_squat",
+      "name_ko": "파워랙 스쿼트",
+      "supervised_candidate_available": true,
+      "candidate_category": "legacy_multisample_candidate",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "index": 23,
+      "exercise": "sit_up",
+      "name_ko": "싯업",
+      "supervised_candidate_available": true,
+      "candidate_category": "legacy_multisample_candidate",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "index": 24,
+      "exercise": "double_twist",
+      "name_ko": "더블 트위스트",
+      "supervised_candidate_available": false,
+      "candidate_category": "good_bad_model_missing",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "index": 25,
+      "exercise": "hyperextension",
+      "name_ko": "하이퍼 익스텐션",
+      "supervised_candidate_available": true,
+      "candidate_category": "new_motion_demonstration",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    },
+    {
+      "index": 26,
+      "exercise": "flat_bench_press",
+      "name_ko": "플랫 벤치프레스",
+      "supervised_candidate_available": true,
+      "candidate_category": "legacy_multisample_candidate",
+      "independent_real_use_validation_passed": false,
+      "video_diagnostic_scope_ko": "미측정",
+      "video_diagnostics": []
+    }
+  ]
+}
