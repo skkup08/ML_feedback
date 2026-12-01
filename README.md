@@ -52,6 +52,10 @@
 | [하이퍼 익스텐션](models/hyperextension.tflite) | 영상 시범 | `[1, 24]` |
 | [플랫 바벨 벤치프레스](models/flat_bench_press.tflite) | MPED 관절 데이터 | `[1, 24]` |
 
+## 오류별 교정 TFLite
+
+스쿼트, 플랫 벤치프레스, 데드리프트, 오버헤드 프레스, 바이셉 컬의 외부 자세 분류기를 [전용 실행 방법](docs/EXTERNAL_POSTURE.md)으로 실행할 수 있습니다.
+
 ## 필요한 자료 찾기
 
 | 하려는 일 | 먼저 열 파일 |
