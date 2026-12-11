@@ -1,0 +1,128 @@
+[
+  {
+    "exercise": "dip_station_dip",
+    "name_ko": "딥스 스테이션",
+    "snapshot_sha256": "173a01c23400609b187cfb2465c10152834b7b2d2195fbe853a97ab7e7b48591",
+    "published_sha256": "173a01c23400609b187cfb2465c10152834b7b2d2195fbe853a97ab7e7b48591",
+    "identical": true
+  },
+  {
+    "exercise": "mega_max_lat_pulldown",
+    "name_ko": "메가맥스 랫풀다운",
+    "snapshot_sha256": "abe3304da449d7f79f60be3ce3d2075b58b14964fc30f15e9fd304b79053e4af",
+    "published_sha256": "abe3304da449d7f79f60be3ce3d2075b58b14964fc30f15e9fd304b79053e4af",
+    "identical": true
+  },
+  {
+    "exercise": "power_leg_press",
+    "name_ko": "파워 레그 프레스",
+    "snapshot_sha256": "d840eedf7d8e98719f0e3e46c34ad881fa48c1ff4ec0feb2993f9f792c66c518",
+    "published_sha256": "d840eedf7d8e98719f0e3e46c34ad881fa48c1ff4ec0feb2993f9f792c66c518",
+    "identical": true
+  },
+  {
+    "exercise": "seated_chest_press",
+    "name_ko": "시티드 체스트 프레스",
+    "snapshot_sha256": "0ab5746c3698f23e558f363de132e8a3044c6669f3ed9341e580610876f33c50",
+    "published_sha256": "3079dbdd8263013ce9c3917ab47abb3ff18308d18f1df742cad8dccb62d4a88f",
+    "identical": false
+  },
+  {
+    "exercise": "pec_deck_fly",
+    "name_ko": "펙덱 플라이",
+    "snapshot_sha256": "c69f7cff420b13b40696a1716c821e5bdbd07259e26cbf4fb195e55b8e7634c8",
+    "published_sha256": "782a64b1ba913478a0783d35493de7cf6484ae6e7d4c55e92a101f08b6af238e",
+    "identical": false
+  },
+  {
+    "exercise": "machine_shoulder_press",
+    "name_ko": "머신 숄더 프레스",
+    "snapshot_sha256": "e3d518a23b56837970b7f0721e8db321c88153326e240e990f098cd06245962d",
+    "published_sha256": "e3d518a23b56837970b7f0721e8db321c88153326e240e990f098cd06245962d",
+    "identical": true
+  },
+  {
+    "exercise": "seated_cable_row",
+    "name_ko": "시티드 케이블 로우",
+    "snapshot_sha256": "ecdd3d521a9a982b224ba299a8310a80ab5bd462135a8f36c24ab8fdd838831e",
+    "published_sha256": "ecdd3d521a9a982b224ba299a8310a80ab5bd462135a8f36c24ab8fdd838831e",
+    "identical": true
+  },
+  {
+    "exercise": "machine_biceps_curl",
+    "name_ko": "머신 바이셉스 컬",
+    "snapshot_sha256": "26a73ec9628283a5071990d8e8dff007d11cfc50e2ba86ae510d3ce326d31917",
+    "published_sha256": "175355dcc860e908fdd58a0e39d5ca8ed762321cfe5e5685b23ebb1b7a1ec7b4",
+    "identical": false
+  },
+  {
+    "exercise": "abdominal_crunch",
+    "name_ko": "복근 머신 크런치",
+    "snapshot_sha256": "febe28ea30e719228d80c0937243ce2a17759833abf207be12fa66ad92bdd2a8",
+    "published_sha256": "febe28ea30e719228d80c0937243ce2a17759833abf207be12fa66ad92bdd2a8",
+    "identical": true
+  },
+  {
+    "exercise": "chin_up",
+    "name_ko": "친업",
+    "snapshot_sha256": "d7edd065efb1cc4412938f92d11132827d616775853236951ef85ecc68cb86e9",
+    "published_sha256": "d7edd065efb1cc4412938f92d11132827d616775853236951ef85ecc68cb86e9",
+    "identical": true
+  },
+  {
+    "exercise": "rotary_torso",
+    "name_ko": "로터리 토르소",
+    "snapshot_sha256": "35a755fb851b525c8ef739971efef5046ad18ebc5bf325a11b4752e08ed55cb0",
+    "published_sha256": "35a755fb851b525c8ef739971efef5046ad18ebc5bf325a11b4752e08ed55cb0",
+    "identical": true
+  },
+  {
+    "exercise": "leg_extension",
+    "name_ko": "레그 익스텐션",
+    "snapshot_sha256": "c7d2a4e9c697894b54fe737c9f2a57740fdd98d57e6e87d43f02842d79014fb8",
+    "published_sha256": "2193ca967dd8104caf2255e61d2b9706b9561c4ad66b1b569d088ec555f3a1e1",
+    "identical": false
+  },
+  {
+    "exercise": "leg_curl",
+    "name_ko": "레그 컬",
+    "snapshot_sha256": "478fbff11821b6b4fe2b5e7addb99fd9fe117603c65c3cfbccf8f1003affa70d",
+    "published_sha256": "478fbff11821b6b4fe2b5e7addb99fd9fe117603c65c3cfbccf8f1003affa70d",
+    "identical": true
+  },
+  {
+    "exercise": "seated_leg_press",
+    "name_ko": "시티드 레그 프레스",
+    "snapshot_sha256": "604868d268dee3bd73f9fb68889ade7269a6cabbd0b5079326cd6cbc8b8fd6b3",
+    "published_sha256": "604868d268dee3bd73f9fb68889ade7269a6cabbd0b5079326cd6cbc8b8fd6b3",
+    "identical": true
+  },
+  {
+    "exercise": "cable_crossover",
+    "name_ko": "케이블 크로스오버",
+    "snapshot_sha256": "99098499b2ca6a6839cef63718e624ce862271cedcc61387dd21bb6a41cf4d29",
+    "published_sha256": "99098499b2ca6a6839cef63718e624ce862271cedcc61387dd21bb6a41cf4d29",
+    "identical": true
+  },
+  {
+    "exercise": "power_rack_squat",
+    "name_ko": "파워랙 스쿼트",
+    "snapshot_sha256": "482b43c1c419e966db4ad84b3de6d914b3ef5f8ee98fe3fe9cae775fd9fcf9ec",
+    "published_sha256": "482b43c1c419e966db4ad84b3de6d914b3ef5f8ee98fe3fe9cae775fd9fcf9ec",
+    "identical": true
+  },
+  {
+    "exercise": "sit_up",
+    "name_ko": "싯업",
+    "snapshot_sha256": "72adabf504ce24b60bddd07a75286dd07537545b18ac5c1734d9f9c2168ca438",
+    "published_sha256": "72adabf504ce24b60bddd07a75286dd07537545b18ac5c1734d9f9c2168ca438",
+    "identical": true
+  },
+  {
+    "exercise": "flat_bench_press",
+    "name_ko": "플랫 벤치프레스",
+    "snapshot_sha256": "697516af74bdc2233fb9b15d7537b25fae0b7e28fcc50d9283e19f4455cfd164",
+    "published_sha256": "697516af74bdc2233fb9b15d7537b25fae0b7e28fcc50d9283e19f4455cfd164",
+    "identical": true
+  }
+]

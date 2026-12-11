@@ -59,6 +59,8 @@
 | 운동별 정상 자세와 오류 자세를 확인하기 | [GOOD/BAD 예시](docs/GOOD_BAD_CRITERIA.md) |
 | 어떤 오류가 BAD로 묶였는지 확인하기 | [운동별 BAD 유형과 근거](docs/BAD_TYPES.md) |
 | 영상 진단의 정답 수와 BAD 탐지 건수를 확인하기 | [모델별 평가 결과](docs/RESULTS.md) |
+| 학습 코드와 당시 실행 기록을 확인하기 | [학습 노트북·소스·랫풀다운 학습 기록](training/expanded26/README.md) |
+| 앱의 운동별 관절 입력 예제를 실행하기 | [22종 입력 예제 및 검사 코드](app/model_inputs/README_KO.md) |
 | 학습에 쓴 GOOD·BAD 표본 수를 확인하기 | [학습 자료와 표본 수](TRAINING_DATA.md) |
 | 앱이나 Python에서 모델 입출력을 연결하기 | [TFLite 입력·출력과 전처리](models/README.md) · [모델 목록 JSON](models/index.json) |
 

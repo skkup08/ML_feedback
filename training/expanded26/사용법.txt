@@ -1,0 +1,166 @@
+원래 26종 GOOD/BAD 확장 학습 — 2026-11-25
+
+1. 이번에 바뀐 것
+
+앞선 3종 실행기에 나머지 23종의 자료 조사를 반영했습니다.
+그중 15종에 실제 GOOD/BAD 학습 입력을 연결했고, 8종은 맞는 정답자료를
+확보하지 못했습니다. 23종 모두 학습 완료라는 뜻이 아닙니다.
+
+새 15종 중 4종은 여러 개의 실제 관절/촬영 입력으로 학습합니다.
+11종은 GOOD 사진 1개와 BAD 사진 1개로 만든 설명자료 실험입니다.
+설명자료 실험은 일반 촬영 영상에 사용할 정확도가 검증된 모델이 아닙니다.
+11종에는 실제 사람 사진 9종과 제작자가 만든 3D 그림 2종이 포함됩니다.
+기존 GOOD-only 모델이나 앞선 GOOD/BAD 3종은 덮어쓰지 않습니다.
+
+2. Colab에서 실행
+
+Exercise26_GOOD_BAD_Expanded_Colab.ipynb를 열고 코드 셀 하나를 실행합니다.
+Google Drive 연결창이 나오면 현재 프로젝트를 저장한 계정으로 연결합니다.
+기본 최대 실행 예산은 8시간입니다. 준비된 작업이 끝나면 일찍 종료합니다.
+영상 업로드나 새 API 키가 필요하지 않은 공개 자료만 연결했습니다.
+Colab 자체의 런타임 연결 유지나 서비스 이용 시간은 보장하지 않습니다.
+
+저장 위치:
+MyDrive/Exercise26_GOOD_BAD_20261124/Expanded26
+
+원본 사진, PDF, CSV, 추출한 관절 배열, 변환용 시험 입력은 /content의
+임시 폴더에만 둡니다. Drive에는 모델, 코드, 작은 결과 보고서를 남깁니다.
+런타임이 초기화되면 원본 자료는 다시 받을 수 있지만, 완료된 동일 모델은
+SHA256와 설정을 확인해 재사용합니다. 예전 모델 파일은 실행하지 않습니다.
+
+출력 구조:
+  latest_run.json             최신 실행 폴더와 집계
+  runs/<실행ID>/STATUS_KO.txt  운동별 결과를 읽는 파일
+  runs/<실행ID>/exercise26_status.json
+  candidates/<운동>/<작업>/<설정해시>/model.joblib
+  candidates/<운동>/<작업>/<설정해시>/metadata.json
+  candidates/<운동>/<작업>/<설정해시>/tflite/model.tflite
+  candidates/<운동>/<작업>/<설정해시>/tflite/contract.json
+  previous_three/             앞서 학습한 3종의 보존 사본
+  code/                      재현할 수 있는 코드와 출처 명세
+
+다운로드 하나가 실패해도 다른 운동은 계속합니다. 실패 행도 기록하므로
+부분 수집을 전체 완료로 오인하지 않습니다. 재실행하면 완성된 모델은
+재사용하고 실패하거나 미완료인 작업을 다시 시도합니다.
+
+3. 원래 26종의 정확한 연결 현황
+
+01 트레드밀 걷기             GOOD/BAD 자료 미확보
+02 리컴번트 사이클           GOOD/BAD 자료 미확보
+03 업라이트 사이클           GOOD/BAD 자료 미확보
+04 일립티컬                  GOOD/BAD 자료 미확보
+05 시티드 체스트 프레스      실제 인물 설명사진 1쌍 실험
+06 펙덱 플라이               실제 인물 설명사진 1쌍 실험
+07 하이 플라이               GOOD/BAD 자료 미확보, 기구 명칭 확인 필요
+08 머신 숄더 프레스          실제 인물 설명사진 1쌍 실험
+09 시티드 케이블 로우        새 Roboflow 원본 촬영 자료
+10 머신 바이셉스 컬          실제 인물 설명사진 1쌍 실험
+11 복근 머신 크런치          실제 인물 설명사진 1쌍 실험
+12 친업                      실제 인물 설명사진 1쌍, 머리 포함 34D 실험
+13 로터리 토르소             실제 인물 설명사진 1쌍 실험
+14 레그 익스텐션             제작자 라벨 3D 그림 1쌍 실험
+15 레그 컬                   제작자 라벨 3D 그림 1쌍, 엎드린 머신 변형 실험
+16 시티드 레그 프레스        실제 인물 설명사진 1쌍 실험
+17 케이블 크로스오버         실제 인물 설명사진 1쌍 실험
+18 스미스 스쿼트             GOOD/BAD 자료 미확보
+19 메가맥스 랫풀다운         앞서 학습한 GOOD/BAD 후보 보존
+20 딥스 스테이션             앞서 학습한 GOOD/BAD 후보 보존
+21 파워 레그 프레스          앞서 학습한 GOOD/BAD 후보 보존
+22 파워랙 스쿼트             기존 자유 바벨 백스쿼트 원형 CSV 연결
+23 싯업                      기존 HSiPu2 원형 CSV 연결, RGB 입력 미지원
+24 더블 트위스트             GOOD/BAD 자료 미확보
+25 하이퍼 익스텐션           GOOD/BAD 자료 미확보
+26 플랫 벤치프레스           기존 바벨 벤치프레스 원형 CSV 연결
+
+파워랙 스쿼트의 자료는 자유 바벨 백스쿼트입니다. 랙 자체 사용 여부를
+확인한 자료는 아니며, 스미스 스쿼트 자료로 대신 취급하지 않습니다.
+메가맥스 후보 역시 일반 케이블 랫풀다운 자료이며 특정 제조사 검증은 아닙니다.
+하이 플라이는 제조사별 명칭이 달라, 임의로 다른 운동과 같은 것으로
+간주하지 않았습니다. 그 기구의 제조사/모델/사진이 있으면 범위를 정할 수 있습니다.
+
+4. 출처와 라벨
+
+시티드 케이블 로우:
+https://universe.roboflow.com/fitness-training/fitness_merged
+공개 원본 253개, 원형 GOOD125/BAD128. 16개 표본을 시각 점검해
+로잉 에르고미터가 아닌 시티드 케이블 로우임을 확인했습니다.
+실제 포즈 추출 뒤 유효 입력249개(GOOD124/BAD125)입니다.
+촬영 파일 그룹으로 학습126/평가123을 분리합니다. 서로 다른 사람인지는
+입증하지 못했으므로 독립 사용자 자세 정확도라고 보고하지 않습니다.
+
+벤치프레스 및 바벨 스쿼트:
+https://github.com/PSLeon24/AI_Exercise_Pose_Feedback
+원저자 정상/오류 라벨과 원래 관절 CSV를 사용합니다. 중복/부적합 입력 제거 후
+벤치917(GOOD272/BAD645), 스쿼트835(GOOD215/BAD620)개입니다.
+촬영자/원본 영상 ID가 없어 이번 실행에서 새 독립 평가를 만들지 않습니다.
+
+싯업:
+https://github.com/mindayao/HSiPu2
+standard/not_standard 원형 라벨, 3122개(GOOD662/BAD2460)의 10프레임 입력.
+원래 17개 슬롯의 관절 순서가 불명확하므로 RGB/MediaPipe 배열을 끼워 넣지 않습니다.
+
+CircleGym 공식 안내서 — 실제 사람 사진 7종:
+https://circlegym.at/CircleGym-Trainingsanleitung.pdf
+제작자가 붙인 빨간 X와 초록 체크에 따라 GOOD/BAD를 보존했습니다.
+PDF의 원래 내장 사진만 추출하므로 표시 아이콘을 학습 입력에 넣지 않습니다.
+머신 숄더 프레스, 바이셉스 컬, 복근 크런치, 체스트 프레스, 로터리 토르소,
+펙덱 플라이, 시티드 레그 프레스의 각 1쌍입니다. 한 사람의 정적 사진입니다.
+
+친업 — 실제 사람 사진 1쌍:
+https://www.jtabstrength.com/blog-supply/2016/3/28/worse-named-exercisesand-how-they-can-actually-creating-bad-form
+제작자가 설명한 목 과신전/중립 머리 자세 예시입니다.
+친업 전체 반복의 정확성을 대표하는 데이터는 아닙니다.
+
+케이블 크로스오버 — 실제 사람 GIF의 검토한 정적 위치 1쌍:
+https://greatist.com/fitness/cable-crossover-how-to-use-it-correctly
+기울어진 몸통 오류와 올바른 설정의 특정 프레임만 사용합니다.
+설정 GIF 전체를 올바른 반복 영상으로 라벨링하지 않습니다.
+
+레그 익스텐션/엎드린 레그 컬 — 제작자 3D 그림 각 1쌍:
+https://planfit.ai/en/exercise/leg-extension
+https://planfit.ai/en/exercise/leg-curl
+제작자의 올바름/오류 예시입니다. 실제 촬영 사람이 아니며
+metadata의 media_domain 및 demonstration_only에 구분을 남깁니다.
+정확한 내려받기 URL, 원본 해시, 크롭 위치는 instructional_images.json에 있습니다.
+
+검색으로 찾은 제목, 설명, GOOD-only 모델의 이상치만으로 BAD 정답을
+생성하지 않습니다. 자료가 없으면 완료로 세지 않습니다. 추가 출처 검색 결과는
+별도 보고서에 남기며 운동/기구/라벨 검토를 거친 후 registry에 연결해야 합니다.
+
+5. 모델 개발자용 입력 계약
+
+모델은 운동별입니다. 하나의 공통 배열을 18개 모델에 그대로 넣으면 안 됩니다.
+
+- RGB 사진 기반 대부분: overnight26_pose12_xy24_aspect_v1, 24D.
+  MediaPipe Full 0.10.32, 12관절 XY, 가로세로비 보정과 몸통 정규화.
+- 친업: expanded26_pose17_xy34_aspect_v1, 34D.
+  몸통12+얼굴5 관절. head_features.py의 계약을 그대로 사용.
+- MPED 벤치/스쿼트: mped_supervised_pose12_xy24_v1, 24D.
+  원래 33x4 관절에서 추출. 위 RGB24D와 정규화 규칙이 다릅니다.
+- HSiPu2 싯업: hsipu2_opaque17_xy_rmscenter_score_mask_10frames_v1, 680D.
+  원형 관절 시퀀스 전용, RGB/MediaPipe 호환이라고 주장하지 않습니다.
+
+TFLite 파일은 관절 특징을 입력받는 GOOD/BAD 분류기입니다.
+영상 디코딩, 사람 검출, MediaPipe 관절 추출, 운동 자동 인식은 포함하지 않습니다.
+정확한 input shape/dtype, 출력 순서, 점수 의미는 각 tflite/contract.json을 봅니다.
+포즈 검출 실패는 BAD가 아니라 판정 불가로 처리해야 합니다.
+사진 기반 출력은 한 프레임의 미보정 분류 점수이며 영상 전체 판정이 아닙니다.
+TFLite 변환 수치 일치 검사는 정확도 검증과 별개입니다.
+
+11개 설명자료 모델의 metadata/contract에는 demonstration_only=true,
+tiny_source_experiment=true, production_ready=false를 기록합니다.
+현재 다른 후보도 production_ready=false이며 실제 독립 촬영 평가가 필요합니다.
+
+6. 재현 및 저장
+
+패키지에는 검토한 자료의 URL과 SHA256을 고정했습니다. 공개 파일이 바뀌면
+임의로 새 내용을 GOOD/BAD로 학습하지 않고 변경 오류를 기록합니다.
+패키지 코드와 모델의 원래 해시는 결과 보고서 및 delivery_manifest.json에 있습니다.
+사용자 Colab의 설치/실행 시간은 환경에 따라 달라집니다.
+
+이 수정판 작성 환경은 Python3.12.14입니다. Colab Python3.13을 고려한
+MediaPipe Tasks 설치 및 별도 프로세스 구조를 사용하지만, 작성 환경 검증이
+사용자 Colab 3.13에서 이미 실행됐다는 의미는 아닙니다.
+
+동봉 실제 모델/변환/재개 검증은 verification/REAL_RUN_RESULTS.json에서 확인합니다.
+테스트에 쓴 합성 숫자 자료와 임시 학습 모델은 전달 패키지에 넣지 않습니다.
