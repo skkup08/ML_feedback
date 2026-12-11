@@ -1,0 +1,99 @@
+{
+  "experimental_only": true,
+  "routes": {
+    "treadmill_walk": "original",
+    "recumbent_cycling": "original",
+    "elliptical_training": "original",
+    "seated_chest_press": "original",
+    "pec_deck_fly": "original",
+    "machine_shoulder_press": "original",
+    "seated_cable_row": "flow",
+    "machine_biceps_curl": "original",
+    "abdominal_crunch": "original",
+    "chin_up": "original",
+    "rotary_torso": "original",
+    "leg_extension": "original",
+    "leg_curl": "original",
+    "seated_leg_press": "original",
+    "cable_crossover": "original",
+    "mega_max_lat_pulldown": "flow",
+    "dip_station_dip": "original",
+    "power_leg_press": "original",
+    "power_rack_squat": "squat",
+    "sit_up": "original",
+    "hyperextension": "original",
+    "flat_bench_press": "benchpress"
+  },
+  "assets": {
+    "flow": {
+      "filename": "flow.tflite",
+      "sha256": "ad76a032feec642dc125593c15b07f0dd19ee4b21242bb5194bbab4c3bd5b4fa",
+      "input_shape": [
+        1,
+        60,
+        8
+      ],
+      "exercise_indices": {
+        "mega_max_lat_pulldown": 1,
+        "seated_cable_row": 2
+      },
+      "source": "https://github.com/ChelseayReblora/exercise-form-detection-thesis/tree/41fe1df5cb64c21d6d7bc71b5aca5e1b39ae6fc1/back_exercise_form_detector"
+    },
+    "squat": {
+      "filename": "squat.tflite",
+      "sha256": "675144676cff6460ee7646cd5978153562e408ec66e4b0115b82893b0f96a591",
+      "input_shape": [
+        1,
+        132
+      ],
+      "source": "https://github.com/PSLeon24/AI_Exercise_Pose_Feedback/blob/main/models/squat/squat.pkl",
+      "original_blob": "236bba3810c02b3185a3ce1f8cc3320d30a2cd60",
+      "labels": [
+        "s_caved_in_knees_down",
+        "s_caved_in_knees_up",
+        "s_correct_down",
+        "s_correct_up",
+        "s_feet_spread_down",
+        "s_feet_spread_up",
+        "s_spine_neutral_down",
+        "s_spine_neutral_up"
+      ],
+      "status": [
+        "BAD",
+        "BAD",
+        "GOOD",
+        "GOOD",
+        "BAD",
+        "BAD",
+        "BAD",
+        "BAD"
+      ]
+    },
+    "benchpress": {
+      "filename": "benchpress.tflite",
+      "sha256": "3f3ee552cb5647400cbb4f2073d0b7fdcd91211495ada3f606744fdedb3de414",
+      "input_shape": [
+        1,
+        132
+      ],
+      "source": "https://github.com/PSLeon24/AI_Exercise_Pose_Feedback/blob/main/models/benchpress/benchpress.pkl",
+      "original_blob": "ad17303fd265f4e473b0e1a7a1cb3d31c65f3a04",
+      "labels": [
+        "b_arms_spread_down",
+        "b_arms_spread_up",
+        "b_correct_down",
+        "b_correct_up",
+        "b_excessive_arch_down",
+        "b_excessive_arch_up"
+      ],
+      "status": [
+        "BAD",
+        "BAD",
+        "GOOD",
+        "GOOD",
+        "BAD",
+        "BAD"
+      ]
+    }
+  }
+}
